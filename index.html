@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Justice Universe - Sneha ⚖️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#07060f;
+color:white;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+/* CINEMATIC BACKGROUND */
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle at top,#1b1b3a,#07060f);
+z-index:-2;
+}
+
+.glow{
+position:fixed;
+width:400px;
+height:400px;
+background:radial-gradient(circle,rgba(255,255,255,0.08),transparent);
+filter:blur(10px);
+animation:float 8s infinite ease-in-out;
+z-index:-1;
+}
+
+@keyframes float{
+0%,100%{transform:translate(10vw,10vh);}
+50%{transform:translate(20vw,30vh);}
+}
+
+/* FLOATING JUSTICE SCALE */
+.scale{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+font-size:40px;
+animation:sway 4s infinite ease-in-out;
+opacity:0.8;
+}
+
+@keyframes sway{
+0%,100%{transform:translateX(-50%) rotate(-5deg);}
+50%{transform:translateX(-50%) rotate(5deg);}
+}
+
+/* SCROLL SECTIONS */
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px;
+text-align:center;
+}
+
+h1{
+font-size:50px;
+color:#ffd6ff;
+}
+
+p{
+max-width:600px;
+opacity:0.8;
+line-height:1.7;
+margin-top:15px;
+}
+
+/* HERO */
+.hero h1{
+font-size:60px;
+}
+
+.badge{
+margin-top:10px;
+padding:6px 14px;
+background:rgba(255,255,255,0.1);
+border:1px solid rgba(255,255,255,0.2);
+border-radius:20px;
+}
+
+/* CASE FILES */
+.files{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+margin-top:40px;
+width:100%;
+max-width:800px;
+}
+
+.file{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.15);
+padding:20px;
+border-radius:15px;
+cursor:pointer;
+transition:0.3s;
+backdrop-filter:blur(10px);
+}
+
+.file:hover{
+transform:scale(1.05);
+background:rgba(255,255,255,0.15);
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+color:#222;
+padding:25px;
+border-radius:15px;
+width:300px;
+animation:pop 0.3s ease;
+text-align:center;
+}
+
+@keyframes pop{
+from{transform:scale(0.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+button{
+margin-top:15px;
+padding:10px 18px;
+border:none;
+border-radius:12px;
+background:linear-gradient(90deg,#ffafbd,#ffc3a0);
+cursor:pointer;
+font-weight:600;
+}
+
+footer{
+padding:30px;
+opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="glow"></div>
+
+<div class="scale">⚖️</div>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Sneha</h1>
+<div class="badge">Justice Universe Initiated</div>
+<p>
+A mind built on truth. A soul trained for fairness.<br><br>
+Every case you touch is a step closer to a better world.
+</p>
+</section>
+
+<!-- QUOTE -->
+<section>
+<h1>Legal Philosophy</h1>
+<p>
+“In law, logic speaks — but only hearts like yours ensure it speaks fairly.”<br><br>
+Sneha, you don’t just study law… you shape justice itself.
+</p>
+</section>
+
+<!-- CASE FILES -->
+<section>
+<h1>Case Files 🔐</h1>
+<p>Click to unlock hidden messages</p>
+
+<div class="files">
+<div class="file" onclick="openFile('Case 001','Dedication: Always preparing, always growing ⚖️')">Case File 001</div>
+<div class="file" onclick="openFile('Case 002','Integrity: Standing for truth even when it’s hard 💖')">Case File 002</div>
+<div class="file" onclick="openFile('Case 003','Future Verdict: You will win many lives with justice 🌟')">Case File 003</div>
+</div>
+</section>
+
+<!-- FINAL -->
+<section>
+<h1>Final Verdict</h1>
+<p>
+The court of life has one decision for you, Sneha:<br><br>
+<strong style="color:#ffd6ff;">“Guilty of being exceptional.”</strong><br><br>
+Award: Respect • Strength • Endless Bright Future ⚖️
+</p>
+</section>
+
+<footer>
+Made with admiration for Sneha ⚖️
+</footer>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-content">
+<h3 id="title"></h3>
+<p id="msg" style="margin-top:10px;"></p>
+<button onclick="closeFile()">Close</button>
+</div>
+</div>
+
+<script>
+function openFile(title,msg){
+document.getElementById("popup").style.display="flex";
+document.getElementById("title").innerText=title;
+document.getElementById("msg").innerText=msg;
+}
+
+function closeFile(){
+document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
